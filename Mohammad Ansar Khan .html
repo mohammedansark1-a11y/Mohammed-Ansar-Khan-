@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Quiz Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #222;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+
+    .quiz-container {
+      background-color: #333;
+      padding: 30px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .question {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 100px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-left: 10px;
+      cursor: pointer;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      border-radius: 5px;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    .result {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #f0ad4e;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧮 Math Quiz Game</h1>
+  <div class="quiz-container">
+    <div class="question" id="question">Loading...</div>
+    <input type="number" id="answerInput" />
+    <button onclick="checkAnswer()">Submit</button>
+    <div class="result" id="resultText"></div>
+    <div class="score" id="score">Score: 0</div>
+  </div>
+
+  <script>
+    let num1, num2, correctAnswer, score = 0;
+
+    function generateQuestion() {
+      num1 = Math.floor(Math.random() * 10) + 1;
+      num2 = Math.floor(Math.random() * 10) + 1;
+      correctAnswer = num1 + num2;
+      document.getElementById("question").textContent = `What is ${num1} + ${num2}?`;
+      document.getElementById("answerInput").value = "";
+      document.getElementById("resultText").textContent = "";
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(document.getElementById("answerInput").value);
+      if (userAnswer === correctAnswer) {
+        score++;
+        document.getElementById("resultText").textContent = "✅ Correct!";
+      } else {
+        document.getElementById("resultText").textContent = `❌ Wrong! Correct answer was ${correctAnswer}`;
+      }
+      document.getElementById("score").textContent = `Score: ${score}`;
+      setTimeout(generateQuestion, 1000);
+    }
+
+    generateQuestion();
+  </script>
+</body>
+</html>
